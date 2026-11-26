@@ -1,0 +1,30 @@
+{
+  "Meters": [
+    {
+      "Name": "example-meter",
+      "Manufacturer": "example",
+      "SerialNumber": 12345678,
+      "SerialNumberFormula": "GuruxDefault",
+      "Host": "192.0.2.1",
+      "Port": 4059,
+      "InterfaceType": "HDLC",
+      "UseLogicalNameReferencing": false,
+      "Authentication": "Low",
+      "PasswordEnvironmentVariable": "DLMS_PASSWORD",
+      "TimeZoneId": null,
+      "ClientAddress": 32,
+      "LogicalServerAddress": 1,
+      "PhysicalAddress": null,
+      "ServerAddress": null,
+      "InactivityTimeout": 120,
+      "MaxPduSize": 65535,
+      "HdlcMaxInfoTransmit": 128,
+      "HdlcMaxInfoReceive": 128,
+      "HdlcWindowTransmit": 1,
+      "HdlcWindowReceive": 1,
+      "GbtWindowSize": 1,
+      "FrameDelay": 0,
+      "ObjectDelay": 0
+    }
+  ]
+}
