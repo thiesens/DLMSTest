@@ -96,7 +96,7 @@ try
     }
 
     phase = "Meter operation";
-    var commands = new MeterCommands(client, reader, password ?? "", cancellation.Token, meter.TimeZoneId);
+    var commands = new MeterCommands(client, reader, password ?? "", cancellation.Token, meter.TimeZoneId, meter.Manufacturer);
     exitCode = await commands.RunAsync(args) ? 0 : 1;
 }
 catch (OperationCanceledException) when (cancellation.IsCancellationRequested)

@@ -104,6 +104,23 @@ Rows are displayed raw alongside separately reported *current* scalers, which
 may not apply historically. Date/time skips and clock status remain visible.
 Capture period is informational, not an assumed interval.
 
+For manufacturer `LGZ`, Load Profile 1 (`1.0.99.1.0.255`) capture object
+`0.0.96.240.12.255`, attribute 18/data index 0, is displayed as an E550 Series 2
+32-bit status word. The raw decimal and hexadecimal values, set bit numbers,
+documented flags, interval classification and unknown/reserved mask are shown.
+The mapping follows Landis+Gyr E550 Series 2 Functional Description
+D000029785 en k, status-code tables on pages 221-224 and examples in section
+18.3. Bits 0-7, 13-15, 19, 20, 22 and 23 have documented meanings; bits 8-12,
+16-18, 21 and 24-31 are documented as unused and remain visible if set.
+Bit 3 can mean a summer-time state or a change event depending on meter
+parameterisation, so it is not automatically classified as an event.
+The reference's examples also show bit 20 for rate switching or reset that
+may be delayed until a regular boundary, so it is not assumed to indicate an
+immediate interruption.
+Status values are never scaled. Two midnight rows with identical timestamps
+can represent the end of one day and the start of the next; both are retained
+in meter order. A 15-minute profile can therefore contain 97 daily entries.
+
 `billing` inspects `0.0.98.1.0.126` and reads its **entire** available
 buffer, which may be large. Each row is labeled from the meter's capture
 objects; values are raw, without applying current register scalers to historic

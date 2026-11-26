@@ -12,7 +12,8 @@ internal sealed class MeterCommands(
     GXDLMSReader reader,
     string password,
     CancellationToken cancellationToken,
-    string? timeZoneId)
+    string? timeZoneId,
+    string manufacturer)
 {
     private const string BillingObis = "0.0.98.1.0.126";
     private static readonly string[] ExampleRegisters =
@@ -574,7 +575,7 @@ internal sealed class MeterCommands(
         }
     }
 
-    private bool DisplayRows(GXDLMSProfileGeneric profile, object? value, bool asTable = false,
+    internal bool DisplayRows(GXDLMSProfileGeneric profile, object? value, bool asTable = false,
         int? timestampColumn = null, DateTimeOffset? rangeStart = null, DateTimeOffset? rangeEnd = null)
     {
         if (value is not IEnumerable rows || value is string or byte[])
@@ -679,10 +680,23 @@ internal sealed class MeterCommands(
                         success = false;
                     }
                 }
+                string displayedValue = FormatValue(cell);
+                if (E550ProfileStatus.IsStatusColumn(manufacturer, profile.LogicalName, column.Key.LogicalName,
+                    column.Value.AttributeIndex, column.Value.DataIndex))
+                {
+                    if (E550ProfileStatus.TryDecode(cell, out var status))
+                        displayedValue = status!.ToString();
+                    else
+                    {
+                        Console.Error.WriteLine($"Data decoding error: row {rowNumber}, {column.Key.LogicalName} attribute 18 is not a valid unsigned 32-bit status word: {displayedValue}.");
+                        displayedValue += " [invalid E550 status word]";
+                        success = false;
+                    }
+                }
                 if (asTable)
-                    tableValues.Add(FormatValue(cell).Replace("\r", " ").Replace("\n", " ").Replace("|", "\\|"));
+                    tableValues.Add(displayedValue.Replace("\r", " ").Replace("\n", " ").Replace("|", "\\|"));
                 else
-                    Console.WriteLine($"    {ColumnName(column.Key, column.Value)}{(isTimestamp ? " [date/time]" : "")}: {FormatValue(cell)}");
+                    Console.WriteLine($"    {ColumnName(column.Key, column.Value)}{(isTimestamp ? " [date/time]" : "")}: {displayedValue}");
             }
             if (asTable) Console.WriteLine($"  {rowNumber} | {string.Join(" | ", tableValues)}");
         }
